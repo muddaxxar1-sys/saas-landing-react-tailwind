@@ -38,6 +38,9 @@ jobs:
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
+        with:
+          # Turns Pages on with the GitHub Actions source when this token is allowed to.
+          enablement: true
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
