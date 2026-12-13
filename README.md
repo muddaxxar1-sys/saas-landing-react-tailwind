@@ -86,11 +86,12 @@ npm run preview
 
 Pushes to `main` run [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). The workflow lints, builds, and deploys the `dist` folder with GitHub’s Pages actions.
 
-Before the first successful deploy, in the repository settings:
+The Actions token cannot turn Pages on by itself. Before the first successful deploy:
 
 1. Open **Settings → Pages → Build and deployment**.
 2. Set **Source** to **GitHub Actions**.
-3. If the `github-pages` environment asks for approval on the first run, approve it.
+3. Open the [Actions tab](https://github.com/muddaxxar1-sys/saas-landing-react-tailwind/actions) and re-run the latest **Deploy to GitHub Pages** workflow.
+4. If the `github-pages` environment asks for approval, approve it.
 
 The site is published at https://muddaxxar1-sys.github.io/saas-landing-react-tailwind/.
 
