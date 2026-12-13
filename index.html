@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meridian — a quieter desk for product analytics</title>
+    <meta
+      name="description"
+      content="Meridian is a fictional product-analytics workspace. A responsive React and Tailwind landing page by Muddassar Raza."
+    />
+    <meta name="author" content="Muddassar Raza" />
+    <meta name="theme-color" content="#f3f0e8" />
+    <script>
+      (function () {
+        var theme
+        try {
+          theme = localStorage.getItem('meridian-theme')
+        } catch (error) {
+          theme = null
+        }
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        }
+        var root = document.documentElement
+        root.classList.toggle('dark', theme === 'dark')
+        root.style.colorScheme = theme
+        var meta = document.querySelector('meta[name="theme-color"]')
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#10110f' : '#f3f0e8')
+      })()
+    </script>
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <link rel="canonical" href="https://muddaxxar1-sys.github.io/saas-landing-react-tailwind/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Meridian — a quieter desk for product analytics" />
+    <meta
+      property="og:description"
+      content="A fictional product-analytics workspace. Portfolio landing page by Muddassar Raza."
+    />
+    <meta property="og:url" content="https://muddaxxar1-sys.github.io/saas-landing-react-tailwind/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Meridian — a quieter desk for product analytics" />
+    <meta
+      name="twitter:description"
+      content="A fictional product-analytics workspace. Portfolio landing page by Muddassar Raza."
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <p style="margin: 2rem auto; max-width: 40rem; font-family: Georgia, serif; line-height: 1.5">
+        Meridian is a fictional product-analytics page by Muddassar Raza. Turn on JavaScript to view the layout.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

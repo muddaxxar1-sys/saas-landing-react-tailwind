@@ -1,0 +1,231 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../node_modules/@fontsource/outfit/files/outfit-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../node_modules/@fontsource/outfit/files/outfit-latin-500-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../node_modules/@fontsource/fraunces/files/fraunces-latin-500-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Fraunces";
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../node_modules/@fontsource/fraunces/files/fraunces-latin-500-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  color-scheme: light;
+  --m-canvas: #f3f0e8;
+  --m-surface: #fffdf9;
+  --m-ink: #1c1915;
+  --m-muted: #514c44;
+  --m-line: #e0d9ce;
+  --m-accent: #0b5f57;
+  --m-accent-ink: #f4fffc;
+  --m-sand: #8a4b22;
+  --m-wash: #e7f3f1;
+  --m-feature: #1c1915;
+  --m-feature-ink: #f7f4ee;
+  --m-feature-muted: #ddd6cb;
+  --m-feature-accent: #9ee0d6;
+  --m-focus: #0b5f57;
+  --m-shadow: 0 24px 60px -32px rgb(28 25 21 / 0.38);
+}
+
+html.dark {
+  color-scheme: dark;
+  --m-canvas: #10110f;
+  --m-surface: #1b1c19;
+  --m-ink: #f6f2ea;
+  --m-muted: #c8c2b6;
+  --m-line: #34352f;
+  --m-accent: #9ee0d6;
+  --m-accent-ink: #10211f;
+  --m-sand: #e6b17a;
+  --m-wash: #1a2c2a;
+  --m-feature: #24312f;
+  --m-feature-ink: #f4f1ea;
+  --m-feature-muted: #d5ddd9;
+  --m-feature-accent: #b7efe7;
+  --m-focus: #b7efe7;
+  --m-shadow: 0 24px 60px -28px rgb(0 0 0 / 0.55);
+}
+
+@theme inline {
+  --font-sans: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
+  --font-display: "Fraunces", "Iowan Old Style", Palatino, Georgia, serif;
+  --color-canvas: var(--m-canvas);
+  --color-surface: var(--m-surface);
+  --color-ink: var(--m-ink);
+  --color-muted: var(--m-muted);
+  --color-line: var(--m-line);
+  --color-accent: var(--m-accent);
+  --color-accent-ink: var(--m-accent-ink);
+  --color-sand: var(--m-sand);
+  --color-wash: var(--m-wash);
+  --color-feature: var(--m-feature);
+  --color-feature-ink: var(--m-feature-ink);
+  --color-feature-muted: var(--m-feature-muted);
+  --color-feature-accent: var(--m-feature-accent);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--m-canvas);
+  background-image:
+    radial-gradient(ellipse 70% 42% at 0% -8%, color-mix(in oklab, var(--m-accent) 16%, transparent), transparent 62%),
+    radial-gradient(ellipse 48% 32% at 100% 0%, color-mix(in oklab, var(--m-sand) 18%, transparent), transparent 58%);
+  color: var(--m-ink);
+  font-family: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--m-accent);
+  color: var(--m-accent-ink);
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--m-focus);
+  outline-offset: 3px;
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--m-line) 80%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--m-line) 80%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 30% 20%, black, transparent 72%);
+}
+
+.hero-mock {
+  animation: settle 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.price-pop {
+  animation: settle 280ms ease both;
+}
+
+.scrim {
+  background: rgb(16 17 15 / 0.55);
+  transition: opacity 200ms ease;
+}
+
+.marquee-viewport {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 46s linear infinite;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .marquee-track:hover {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: translateY(10px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .hero-mock,
+  .price-pop,
+  .marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .marquee-viewport {
+    mask-image: none;
+    overflow: visible;
+  }
+
+  .marquee-track {
+    width: auto;
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 1.5rem;
+  }
+
+  .marquee-track > div {
+    width: 100% !important;
+    max-width: 100%;
+    flex-wrap: wrap !important;
+    justify-content: center;
+    padding-right: 0 !important;
+    row-gap: 1.5rem;
+    column-gap: 2.5rem;
+  }
+
+  .marquee-duplicate {
+    display: none !important;
+  }
+}
